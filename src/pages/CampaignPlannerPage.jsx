@@ -28,7 +28,7 @@ export default function CampaignPlannerPage() {
           className="inline-flex items-center gap-[8px] px-[16px] py-[10px] rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-semibold hover:bg-[#262626] cursor-pointer"
         >
           <Plus className="w-[16px] h-[16px]" />
-          <span>+ Generate New Campaign</span>
+          <span>Generate New Campaign</span>
         </button>
       </div>
 

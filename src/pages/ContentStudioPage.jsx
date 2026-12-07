@@ -2,27 +2,47 @@ import React, { useState } from 'react';
 import { Sparkles, Copy, Check, RefreshCw, Loader2, Tag } from 'lucide-react';
 import { useAppState } from '../context/AppStateContext';
 import { CONTENT_TYPES, PLATFORMS } from '../data/demoData';
+import { generateMarketingCopy } from '../services/geminiService';
 
 export default function ContentStudioPage() {
-  const { state, updateStudioDraft, regenerateStudio, showToast } = useAppState();
+  const { state, updateStudioDraft, showToast } = useAppState();
   const [isGenerating, setIsGenerating] = useState(false);
   const [copiedKey, setCopiedKey] = useState(null);
   const [variantCounter, setVariantCounter] = useState(1);
+  const [generationSource, setGenerationSource] = useState('template');
 
   const { studioDraft, products, business } = state;
 
   const selectedProduct =
     products.find((p) => p.id === studioDraft.productId) || products[0] || null;
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     setIsGenerating(true);
     const nextVariant = variantCounter + 1;
     setVariantCounter(nextVariant);
-    window.setTimeout(() => {
-      regenerateStudio({}, nextVariant);
+    try {
+      const result = await generateMarketingCopy({
+        business,
+        products,
+        selectedProduct,
+        platform: studioDraft.platform,
+        contentType: studioDraft.contentType,
+        variant: nextVariant,
+      });
+      updateStudioDraft({
+        productId: selectedProduct?.id || '',
+        caption: result.caption,
+        offer: result.offer,
+      });
+      setGenerationSource(result.usedGemini ? 'gemini' : 'template');
+      showToast(
+        result.usedGemini
+          ? `Gemini AI generated ${studioDraft.platform} post for ${selectedProduct?.name || business.name}.`
+          : `Generated ${studioDraft.platform} post for ${selectedProduct?.name || business.name}.`
+      );
+    } finally {
       setIsGenerating(false);
-      showToast(`Generated ${studioDraft.platform} post for ${selectedProduct?.name || business.name}.`);
-    }, 450);
+    }
   };
 
   const handleCopy = async (text, key) => {
@@ -151,6 +171,9 @@ export default function ContentStudioPage() {
                 </h2>
                 <span className="px-[8px] py-[2px] rounded-[8px] bg-[#F4F4F5] border border-[#E4E4E7] text-[10px] font-semibold uppercase tracking-[0.06em] text-[#52525B]">
                   {studioDraft.platform}
+                </span>
+                <span className="px-[8px] py-[2px] rounded-[8px] bg-[#F4F4F5] border border-[#E4E4E7] text-[10px] font-semibold uppercase tracking-[0.06em] text-[#71717A]">
+                  {generationSource === 'gemini' ? 'Gemini AI' : 'Smart Template'}
                 </span>
               </div>
               <p className="text-[13px] text-[#71717A]">

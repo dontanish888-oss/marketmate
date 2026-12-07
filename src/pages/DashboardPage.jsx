@@ -99,8 +99,8 @@ export default function DashboardPage({ onNavigate }) {
           </div>
 
           {/* 1.618:1 Aspect Ratio Container */}
-          <div className="relative aspect-[1.618/1] w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="relative aspect-[1.618/1] min-h-[260px] w-full">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
               <ComposedChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid stroke="#E4E4E7" strokeDasharray="3 3" vertical={false} />
                 <XAxis
@@ -146,6 +146,7 @@ export default function DashboardPage({ onNavigate }) {
                   fill="#111111"
                   radius={[4, 4, 0, 0]}
                   barSize={range === '7d' ? 28 : 42}
+                  isAnimationActive={false}
                 />
                 <Line
                   yAxisId="right"
@@ -156,6 +157,7 @@ export default function DashboardPage({ onNavigate }) {
                   strokeWidth={2.5}
                   dot={{ r: 4, fill: '#FFFFFF', stroke: '#09090B', strokeWidth: 2 }}
                   activeDot={{ r: 5, fill: '#0A0A0A', stroke: '#FFFFFF', strokeWidth: 2 }}
+                  isAnimationActive={false}
                 />
               </ComposedChart>
             </ResponsiveContainer>

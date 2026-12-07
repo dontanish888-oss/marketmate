@@ -611,21 +611,33 @@ export default function LandingPage({ onEnterApp }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-[8px] p-[4px] bg-[#F4F4F5] rounded-[8px] border border-[#E4E4E7] mb-[21px]">
+          <div
+            role="tablist"
+            aria-label="Authentication mode"
+            className="grid grid-cols-2 gap-[8px] p-[4px] bg-[#F4F4F5] rounded-[8px] border border-[#E4E4E7] mb-[21px]"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={authMode === 'signup'}
               onClick={() => setAuthMode('signup')}
-              className={`py-[8px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
-                authMode === 'signup' ? 'bg-[#0A0A0A] text-white' : 'text-[#52525B]'
+              className={`py-[8px] px-[12px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
+                authMode === 'signup'
+                  ? 'bg-[#0A0A0A] text-white shadow-sm'
+                  : 'bg-transparent text-[#52525B] hover:text-[#09090B] hover:bg-white/70'
               }`}
             >
               Sign Up Free
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={authMode === 'login'}
               onClick={() => setAuthMode('login')}
-              className={`py-[8px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
-                authMode === 'login' ? 'bg-[#0A0A0A] text-white' : 'text-[#52525B]'
+              className={`py-[8px] px-[12px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
+                authMode === 'login'
+                  ? 'bg-[#0A0A0A] text-white shadow-sm'
+                  : 'bg-transparent text-[#52525B] hover:text-[#09090B] hover:bg-white/70'
               }`}
             >
               Login

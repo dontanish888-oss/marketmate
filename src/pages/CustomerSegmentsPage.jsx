@@ -128,7 +128,7 @@ export default function CustomerSegmentsPage() {
         </div>
 
         <div className="w-full h-[260px]">
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={240}>
             <BarChart
               data={channels}
               layout="vertical"
@@ -162,7 +162,7 @@ export default function CustomerSegmentsPage() {
                 }}
                 itemStyle={{ color: '#FFFFFF' }}
               />
-              <Bar dataKey="share" barSize={26} radius={[0, 6, 6, 0]}>
+              <Bar dataKey="share" barSize={26} radius={[0, 6, 6, 0]} isAnimationActive={false}>
                 {channels.map((entry, idx) => (
                   <Cell key={entry.channel} fill={BAR_SHADES[idx % BAR_SHADES.length]} />
                 ))}
